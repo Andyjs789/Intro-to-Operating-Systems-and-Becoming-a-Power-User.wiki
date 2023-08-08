@@ -81,3 +81,139 @@ Uses forward slash / instead of backwards \
     
 ## Windows: Changing Directories in the CLI
 
+If you type the first letter then "tab" then it will automatically choose the first directory with that letter. 
+Continue to press tab to cycle through the options. 
+- pwd
+  - Tells you which directory you're currently in. 
+- cd 
+  - Stands for *Change Directory* and you just have to place the name of the directory to add it to your path. 
+    >- EX: cd documents
+- cd..
+  - Moves up a level in directory
+    - Can be used to replace a path in the directory 
+      >- cd..\desktop 
+- cd~ 
+  - Shortcut for home directory 
+    >- EX: cd ~\desktop 
+
+## Changing Directories in Bash  
+
+Most of commands shown for the Windows is similar to the Bash.
+ - The largest difference is, of course, / instead of \ 
+
+The difference between Bash tab complete and Windows tab complete is that if we have multiple options, it won't rotate through the options, but instead will show us all options at once. 
+
+## Windows: Make Directories in the GUI and CLI 
+
+**GUI** 
+Right-click new. 
+
+**CLI** 
+
+- mkdir (make directories) 
+  - EX: mkdir my_cool_folder
+    - Without the _, it will try to assume every word is a new parameter to mkdir
+      - Ways to work around _ 
+        - Put it in quotes
+          - Both ' and " work. 
+        - Using back ticks ` 
+          - EX: my` cool` folder 
+
+## Linux: Make Directories in Bash 
+
+mkdir is used here as well 
+
+Instead of ` in windows, you can use a backslash \. 
+You can also use quotes. 
+
+## Windows Command History  
+
+- history
+  - Will show you the previous commands 
+- ctrl and R 
+  - Will give you a find options where it will complete your command that you are searching for depending on the letter used. 
+  - if ctrl and R isn't available in the older version of PowerShell use #
+    - Use # then tab to cycle through the items in your history. 
+- clear 
+  - clears your screen but not your history 
+
+## Windows Copying Files and Directories 
+
+- cp
+  - to copy
+    - EX: cp mycoolfile.txt C:\Users\cindy\Desktop
+- Wildcard
+  - A character that's used to help select files based on a certain pattern. 
+    - EX: If I wanted to copy all my JPEGS 
+      - * 
+        - It's the pattern for anything. Essentially saying select all the files with the pattern. 
+          - EX: JPEGS would be cp*.jpg and the path ~\Desktop or C:\users\andy\Desktop 
+
+- To copy a whole directory cp 'bird pictures' ~\desktop
+  - This will only copy the directory but not the contents
+    - -recurse (Parameter/Flag)
+      - List the contents of the directory
+    - -verbose 
+      - Copy doesn't output anything to the CLI by default unless there are errors. 
+      - EX: cp "bird pictures" ~\desktop -recurse -verbose 
+
+## Linux: Copying Files and Directories  
+
+In Bash, the exact same commands can be used. 
+
+for -recurse it will be -r
+
+## Windows: Moving and Renaming Files, Directories 
+
+- mv
+  - Moves or renames directories
+    - EX: mv .\blue_document.txt yellow_document.txt
+      - This will rename the blue document into yellow 
+    - EX: mv .\yellow_document.txt ~\documents
+      - Moves the file into the documents 
+    - EX: mv *_document.txt ~\documents
+      - Moves all the files that have .txt into documents. 
+
+## Linux: Moving and Renaming Files, Directory
+
+- mv 
+  - Will do the same and moves or renames 
+
+## Windows: Removing Files and Directories 
+
+- rm 
+  - Removes files
+    - This command does not put the file into the recycling bin, it will be completely erased. 
+    - If you have permission, you will be able to delete important directories. 
+      - It will ask you to confirm this deletion
+        - Use the -force parameter to then delete it
+          - rm 'file' -force 
+        - Use -recurse to let PowerShell knows we understand the consequences. 
+
+## Linux: Removing Files and Directories 
+
+- rm
+  - Same operations. 
+
+# File and Text Manipulation  
+## Windows: Display File Contents  
+
+## Linux: Display File Contents  
+
+## Windows: Modifying Text Files   
+
+## Linux: Modifying Text Files  
+
+## Windows PowerShell  
+
+## Windows: Searching within Files   
+
+## Windows: Searching within Directories  
+
+## Linux: Searching within Files  
+
+## Windows: Input, Output, and the Pipeline  
+
+## Linux: Input, Output, and the Pipeline  
+
+## Windows and Linux Advanced Navigation  
