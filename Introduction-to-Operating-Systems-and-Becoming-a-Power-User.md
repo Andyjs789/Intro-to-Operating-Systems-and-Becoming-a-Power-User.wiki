@@ -142,7 +142,7 @@ You can also use quotes.
 - cp
   - to copy
     - EX: cp mycoolfile.txt C:\Users\cindy\Desktop
-- Wildcard
+- **Wildcard** 
   - A character that's used to help select files based on a certain pattern. 
     - EX: If I wanted to copy all my JPEGS 
       - * 
@@ -198,22 +198,231 @@ for -recurse it will be -r
 # File and Text Manipulation  
 ## Windows: Display File Contents  
 
+Commands:
+- cat (concatenate)
+  - Allows you to display a specific line or lines from a file to have a quick look.
+- more
+  - Will get the contents of the file, but will pause once it fills the terminal window.
+    - When the more command is ran, we're launched into a separate program from shell. This means that we interact with the more program with different keys. 
+      - **Enter key** 
+        - Advances the file by one line. 
+      - **Space**
+        - Advances the file by one page 
+          - The page is one terminal window size
+      - **Q key**
+        - Allows you to quit out of more and go back to your shell. 
+- -head (parameter)
+  - Add a number after -head parameter to show the amount of lines you want. 
+
 ## Linux: Display File Contents  
+
+Commands:
+- cat
+  - Similar to windows
+- less
+  - Similar to more but with more functionality
+  - Different keys 
+    - **Up and Down keys and Page up and Page Down**
+    - **g key (lowercase)** 
+      - This moves to the beginning of a file 
+    - **G key (capital)**
+      - This moves to the end of a text file
+    - /word_search 
+      - Used like the find function
+    - **q** 
+      - This will quit
+- -head
+  - Will show you the first 10 lines of the file
+- -tail
+  - Will show you the last 10 lines
 
 ## Windows: Modifying Text Files   
 
+Recommended Notepad++ 
+- Can open multiple files and tabs
+- **Syntax Highlighting**
+  - Displays text in different colors and fonts to help you categorize things. 
+
+No good default editor for the CLI, but can edit the file text by opening up through CLI to notepad++. 
+  >- EX: start notepad++ hello.txt 
+
 ## Linux: Modifying Text Files  
+
+Lots of editors for Linux, but will focus on **nano**. 
+- To edit a file in nano, just type nano then the filename. 
+- All the commands will be shown at the bottom but you can edit the text just like any other text editor. 
 
 ## Windows PowerShell  
 
+Commands:
+- Get-Alias
+  - Gets the aliases in the current session. This includes built-in aliases, aliases that you have set or imported, and aliases that you have added to your PowerShell profile. By default, Get-Alias takes an alias and returns the command name. 
+    >- EX: Get-Alias ls > ls = Get-ChildItem THEREFORE Get-ChildItem C:\ = ls
+      >- The reason it's childitem is because the parent is the root directory and the child is the contents inside. 
+
+There are 3 ways to execute commands. 
+- Real PowerShell commands
+- Aliases
+- cmd.exe
+  - Commands from the old MSDOS days of Windows, but they can still be run due to backwards compatibility.
+    - dir 
+      - This is the equivalent of ls
+    - /?
+      - This is the same as get-help 
+
 ## Windows: Searching within Files   
+
+To search for a word existing in multiple files:
+- GUI
+  - **Windows Search Service**
+    - This service indexes files on your computer by looking through them on a schedule. It then compiles a list of names and properties of the file that it finds into a database, this is a time consuming and resource intensive process. So on many Windows servers though search service isn't installed or is disabled, on Windows 8 and Windows 10 desktop computers it's often enabled for files in your home directory, but not for the entire hard drive. By default, the Windows Search Service will let you find files based on their name, path, the last time they were modified, their size or other details, but by default you can't search for words inside the files. 
+    - How to enable: 
+      - Open the Start menu and then type indexing, you'll see the indexing options in your results of the search, click on that.
+      - Now we want to change the settings for the user folder which is where all the home directories are stored. Select Users and then click Advanced.
+      - Now select the File Types tab and select Index Properties and File Contents, click Ok. Now close out of the indexing options. When you do this, the Windows Search Service will start to rebuild the index based on your new settings. This could be super fast or it could take a while, it all depends on how many files you have and how large they are. On this system, I've already let the re indexing complete. Now I can use Windows Explorer in my home directory to find files that have a specific word in them.
+
+    - To do this in *Notepad++* just press CTRL+SHIFT+F to open the Find in Files dialog. 
+
+- PowerShell 
+  - sls (Select Desk String) also Select-String
+    - Finds words or other strings of characters and files. 
+    - Strings are a way for the computer to represent text. 
+    - Could be a word, part of a word, a phrase or more complicated patterns.
 
 ## Windows: Searching within Directories  
 
+Commands: 
+- -Filter 
+  - Will filter the results for file names that match a pattern
+  - EX: To search for executable files
+    - ls 'C:\Program Files\' -recurse -filter *exe
+
 ## Linux: Searching within Files  
+
+Commands
+- grep
+  - similar to the Select-String command
+  - Can use to search in multiple files
+    >- EX: grep cow *_animals.txt 
 
 ## Windows: Input, Output, and the Pipeline  
 
+Every Windows process and every PowerShell command can take input and can produce output. To do this, we use something known as I/O streams or input/output streams.
+
+Each process and Windows has three different streams:
+- stdin (standard in)
+- stdout (standard out)
+- stderr (standard error) 
+You provide input to a process by adding things to the standard instream, which flows into the process. When the process creates output, it adds data to the standard out stream, which flows out of the process.
+At the CLI, the input that you provide through the keyboard goes to the standard instream of the process that you're interacting with. This happens whether that's PowerShell, a text editor or anything else. 
+The process then communicates back to you by putting data into the standard out stream, which the CLA writes out on the screen that you're looking at. 
+
+Commands
+- echo
+  - Alias: Write-Output
+  - Prints out our keyboard input to the screen. 
+- > (redirect or operator)
+  - Lets us change where we want our standard output to go.
+    - Instead of having the output come out on our screen, it would go to said destination. 
+      - If the file exists, it will override it for us, otherwise, it will make a new file. 
+- >>-Append
+  - If we don't want to overwrite an existing file, we use this parameter. 
+  - Append is to add on as an attachment. 
+- < (redirect or operator)
+  - Instead of getting inputs from the keyboard, it gets it from the file that we're requesting 
+- | (Pipe operator (SHFT+\))
+  - To send the output of one command to the input of another command. 
+  - This will pass the output of cat to the input of select-string. 
+    - EX: cat words.txt | select-string st
+      - This will show the list of words that have st in it's wording. 
+    - EX" cat words.txt | select-string st > st_words.txt 
+      - This will create a new file called st words with the words in it.
+- $null
+  - It's nothing
+  - A special variable that contains nothing, literally a blackhole. 
+
+We see errors like we're supposed to. But what if we didn't want to see these errors? It turns out we can just redirect the output of error messages in a different output stream called standard error. The redirection operator can be used to redirect any of the output streams, but we have to tell it which stream to redirect.
+- rm secure_file 2>errors.txt. 
+  - This moves the error message to error.txt 
+  - The 2 
+    - Each output streams are numbered
+      - 1. stdout - the output
+      - 2. stderr - the error
+
 ## Linux: Input, Output, and the Pipeline  
 
+Similar to Windows, Linux has three different streams:
+- stdin (standard in)
+- stdout (standard out)
+- stderr (standard error) 
+
+To redirect messages in Linux 
+- ls/dir/fake_dir 2>error_output.txt
+  - This will make a file error_output and the error message will appear there. 
+
+/dev/null = $null
+
 ## Windows and Linux Advanced Navigation  
+
+**Regular Expressions** 
+- Used to help you do advanced pattern-based selections. 
+
+# Module 1 GLossary  
+
+- **Absolute path**: It is one that starts from the main directory
+
+- **Alias**: A nickname for common commands
+
+- **Appending flags**: A way to add the data of the file without erasing existing data
+
+- **Bash**: The language used to interact with the shell
+
+- **CLI**: Command line interpreter
+
+- **Command line**: A text interface program for a computer that inputs text commands and translates them to the operating system
+
+- **Escape characters**: A concept that means that the next character after the back tick should be treated literally
+
+- **.exe**: A file extension found in Windows for an executable file 
+
+- **Groups**: A collection of users
+
+- **GUI**: A graphical user interface
+
+- **Hidden files**: A set of files that are not visible either to avoid alteration or simply because you don’t want someone to see them
+
+- **Hot key**: A keyboard shortcut that does a particular task
+
+- **I/O Streams**: An input stream handles data flowing into and out of a program
+
+- **Parameter**: A value that is associated with a command 
+
+- **Parent directory & child directories**: A parent directory is a directory that houses all subsequent child directories
+
+- **Paths**: A main directory that branches off and holds other directories and files
+
+- **Prompt**: A prompt shows you which directory you’re currently in
+
+- **Regular expression**: A pattern matching language that describes words, phrases, or more complicated patterns; regular expressions are used to help you do advanced pattern based selection
+
+- **Relative path**: It is a path from your current directory
+
+- **Root directory**: A parent directory for all other directories in a file system
+
+- **Shell**: A shell is a command line interpreter for Linux
+
+- **Standard error (stderr)**: A data stream that redirect the output of error messages in a different output stream. It works both in Linux and Windows
+
+- **Standard In (stdin)**: A data stream in which the input that you provide through the keyboard goes to the standard in stream of the process that you're interacting with. It works both in Linux and Windows
+
+- **Standard out (stdout)**: A data stream that when a process creates output, it adds data to the standard out stream, which flows out of the process. It works both in Linux and Windows
+
+- **Stdin, stdout, stderr**: Three data streams created when you launch a Linux command
+
+- **Subdirectories**: A directory below or at a deeper level in the directory hierarchy
+
+- **Tab completion**: A way to auto-complete a command or file names and directories 
+
+- **Wildcard**: A character that is used to help select files based on a certain pattern
+
+- **Windows Search service**: A service that indexes files on your computer by looking through them on a schedule
