@@ -335,3 +335,73 @@ Wanting to give a user the ability of a root user without giving the privileges 
 Normally, if you need to change a file owned by root, you'd have to use sudo. But we want to be able to have normal users change these files without giving them root access.
 
 Thanks to a special permission bit known as setuid, we can enable files to be run by the permissions of the owner of the file.
+
+![image](https://github.com/Andyjs789/Intro-to-Operating-Systems-and-Becoming-a-Power-User/assets/123623728/b1225c45-16ee-4f60-9077-26a3473337d1)
+
+- There's an S where there should be an X.
+  - S stands for setUID
+    - When S is substituted where a regular bit would be, it allows the user to run the file with the permissions of the owner of the file. To enable setuid, you can do it numerically or symbolically. 
+      - Symbolically
+        - sudo chmod u+s my_cool_file
+      - Numerically S=4
+        - sudo chmod 4755 
+  - To set it for a group, it would be setGID
+    - Numerically setGID=2
+      - sudo chmod 2755
+
+- **Sticky Bit** 
+  - It makes it so anyone can write to a file or folder, but they can't actually delete anything. Only the owner of root can delete anything.
+
+![image](https://github.com/Andyjs789/Intro-to-Operating-Systems-and-Becoming-a-Power-User/assets/123623728/db72375b-82e6-4aa6-97a1-63d4b99478c3)
+
+  - There's a special permission 'T'
+    - This means everyone can add and modify files in the slash temp directory, but only root or the owner can delete the slash temp directory. 
+  - You can also enable the sticky bit using a numerical or symbolic format
+    - Symbolic
+      - sudo chmod +T my_folder
+    - Numerical T=1
+      - sudo chmod 1755
+
+# Module 2 Glossary 
+
+ACL: Access Control Lists
+
+Administrator: A user that has complete control over a machine
+
+Biometric data: A way of protecting your accounts and information using biometric data such as facial recognition and fingerprint
+
+Computer management: A tool that lets you manage a local or remote computer
+
+DACL: Discretionary Access Control List
+
+File permissions: A process for setting permissions for who has access to certain files
+
+Full control: A user or group with full control that can do anything they want to files
+
+Inherit only: A permission group that means that a DACL will be inherited, but not applied to a container
+
+List folder contents: A command that will execute and list folder contents and is an alias for Read and Execute
+
+Mobile device management: A system used to apply and enforce rules about how the device has to be configured and used
+
+Modify: An umbrella permission that includes read and execute and write
+
+Primary account: The initial account you made during setup
+
+Read and execute permission: Permissions that grant you access to read the file that exists and execute it if its runnable
+
+Read permission: Permissions that grant you access to read the file that exists
+
+Root user: It is the first user that gets automatically created when we install a Linux OS and has all the privileges on the OS. Also called the super user. There's technically only one superuser or root account, but anyone that's granted access to use their powers can be called a superuser too
+
+SACL’s: System Access Control List
+
+Simple permissions: Special or specific permissions
+
+Single sign on (SSO): An account that grants you access to multiple accounts without require constant entry of a password or username
+
+Standard user: A user who is given access to the machine but has restricted access to do thing like install software or change certain setting
+
+Windows domain: A network of computers and users that are added to a central database
+
+Write permission: A permission that allows you to make changes to a file 
