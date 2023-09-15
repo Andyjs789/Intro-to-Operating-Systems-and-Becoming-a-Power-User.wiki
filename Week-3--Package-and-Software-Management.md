@@ -136,3 +136,175 @@ Installing the open-source graphical editor GIMP using APT.
 Repositories update frequently by their repository managers. You can get the latest package updates with the "apt update" and "apt upgrade" commands. 
   - The apt update command updates the list of packages in your repositories so you get the latest software available, but it won't install or upgrade packages for you.
   -  You can use apt upgrade and it'll install any outdated packages for you automatically. 
+
+# What's happening in the Background?  
+## Windows: Underneath the Hood  
+
+What happens in the underlying technology when you install or remove a program? 
+- If the EXE contains code for a custom installation that doesn't use the Windows installer system, then the details of what happens under the hood will be mostly unclear. This is because most Windows software is distributed in closed source packages. 
+  - **Closed Packages** 
+    - Packages where you can't look at the source code to see what the program is doing.
+      - You can use certain tools to check out the actions the installer is taking.
+        - One way is to use the process monitoring program provided by the Microsoft Sys internals toolkit. 
+          - This will show you any activity the installation executable is taking, like the files it writes and any process activity it performs. 
+
+What about an MSI file or an executable wrapping and MSI? 
+  - The application itself will be close sourced, so you won't be able to peek at the source code to see what it does. But installation packages that use the MSI format have a set of rules and standards they need to conform to so that the Windows installer system can understand their instructions and perform the installation. 
+  - There are actually a combination of databases that contain installation instructions in different tables, along with all of the files, objects, shortcuts, resources and libraries the program will need all grouped together. The Windows installer uses the information stored in the tables in the MSI database to guide how the installation should be performed. 
+
+**orca.exe** 
+  - Orca is part of the Windows SDK or Software Development Kit, but you don't need to be a programmer to use it. Orca can help you edit or create Windows installer packages. 
+
+## Linux: Underneath the Hood  
+
+In Linux, software installations are more clear. 
+Let's say we had an archive to install: 
+  - Flappy app package
+    - ls -l flappy\ app/
+      - 3 lines appear: Flappy_app_code, README, and setup_script. 
+        - Flappy_app_code 
+          - This is a script file that will run a bunch of tasks on the computer in order to set up the package and then flappy app code. This is the actual software code.
+        - README 
+          - Standard file contained in source archives that has information about the archive.
+        - Setup_script
+          - Tells us how to install our package. 
+            - A sample setup script can contain program instructions like compile flappy app code into machine instructions. Copy compiled flappy app, binary to /bin directory, or create a folder to /home / whatever the user name for flappy app is. 
+
+In the end, the software developers decide what their software needs to work and runs tasks to get it working. It's up to the developer whether those tasks are creating files or updating directories. 
+
+# Device Software Management   
+## Windows: Devices and Drivers  
+
+**Driver** 
+  - Used to help our hardware devices interact with our operating system. 
+  - In Windows, Microsoft groups, all of the devices and drivers on the computer together in a single Microsoft management console called the device manager. 
+    - This grouping usually happens automatically when you plug in a new device, it's part of the plug and play system that Windows uses to automatically detect new hardware plugged into your computer.
+  - When you plug in a new device, windows operating system will go through some steps to make it work.
+    - First is to ask for the hardware ID which most hardware manufacturers will assign. 
+      - Once Windows has the new devices hardware ID, the OS uses it to search for the right driver for the device. It looks for in a few places, starting with a local list of well known drivers. 
+      - Windows will take the driver software it found and install it, so you can use your new device. 
+
+## Linux: Devices and Drivers  
+
+Ubuntu has a slightly messier way of showing us device management. In Linux, everything is considered a file, even hardware devices.
+When a device is connected to your computer, a device file is created in the /dev directory.
+  - **Character Devices** 
+    - Keyboards or mouse transit data character by character. 
+  - **Block Devices** 
+    - USB drives, hard drives, and CDROMs transfer blocks of data. A data block us just a unit of data storage. 
+    
+So far, we've seen dash, which stands for a regular file, and a D, which stands for directory. But in this output, we can see we have a few other file types. Some of them have B for block device and C for character device.  
+Some Block devices: 
+  - You'll see a few files that start with /dev, /sda or /sdb. 
+  - **Sd devices** 
+    - Mass storage devices like our hard drives, memory sticks, etc. 
+    - If you see an "a/b/c" after "sd" it just means the it was detected by order depending on which came to the computer first. 
+
+Updating Drivers for Linux:
+  - Device drivers aren't stored in the /dev directory. Sometimes they're part of the Linux kernel.
+    - Kernel of our machine handles the interaction with hardware. The kernel is really monolithic piece of software that has lots of functions, including support for lots of hardware. 
+      - Normally a lot of hardware support is built into the kernel so when you plug in a device, it automatically works. 
+        - If there are devices that don't have support built into the kernel, they most likely have something called a kernel module. 
+          - **Kernel Module** 
+            - Extends the kernels functionality without them actually touching it. If you need to install a kernel module for a specific type of device, you can install it the same way we've been installing all software in Linux. 
+
+# Windows: Operating System Updates  
+
+**Security Patch** 
+  - Software that's meant to fix up a security hole.
+    - When you have an operating system update with security patches, it's vital that you install it right away. 
+
+In versions of Windows before Windows 10z you can tell Windows to manage your updates in a few different ways. You can have the Windows update client install updates and patches that Microsoft releases automatically or you can let Windows update know that you want to decide whether or not you'd like to download and install them. You can even turn off updating entirely, but this is not recommended. 
+
+Windows 10 does things differently. Instead of downloading a handful of independent updates that you can choose to apply or not apply to your computer, updates are cumulative. This means that every month a package of updates and patches is released that supersedes the previous month's updates.
+
+# Linux: Operating System Updates  
+
+When using the apt update and apt upgrade command, they might already install security updates for you. But when you run apt upgrade, it doesn't upgrade the core operating system. 
+
+In Windows, our OS package is Windows 10, in Linux, it's the kernel along with other packages. 
+  - The kernel controls the core components of our operating system. Like our word processors, the kernel is just another package. 
+  - The kernel developers regularly include security patches, new features and fixes for bugs in their updates. To find out what current kernel version we have, the new command "uname" will be used. 
+    - **uname** 
+      - Gives us the system information. 
+      - If you use the -r flag for kernel release you'll see what kernel version you have. 
+        - uname -r 
+  - To update the kernel and other packages, we use our apt command with full-upgrade. 
+    - Before running this command, remember to update your application sources with apt update, sudo apt update. 
+
+# Module 3 Glossary 
+
+- **App Store apps:** A Package Manager that acts as a repository
+
+- **App store repository:** A app store service that also acts as a repository
+
+- **App stores:** A central managed marketplace for app developers to publish and sell mobile apps
+
+- **APPX:** An APPX is another way to package contents of a file to act like a unit of distribution
+
+- **Archive:** An archive is comprised of one or more files that are compressed into a single file" for verb agreement
+
+- **Block devices:** A system that acts like USB drives and hard drive by transmitting data
+
+- **Cache:** The assigned stored location for recently or frequently accessed data; on a mobile app it is where anything that was changed or created with that app is stored 
+
+- **Character devices:** A way to transmit data character by character like a keyboard and mouse
+
+- **Chocolatey:** A third party package manager for Windows
+
+- **Closed source packages:** A source code that does not allow public access
+
+- **Debian(.deb):** A Debian package is packaged as a .deb file
+
+- **Device manager:** A console management system for your device
+
+- **Driver:** Used to help our hardware devices interact with our Operating System
+
+- **Dynamic-link libraries:** Programs that want to use functionality that the code provides can tap into it if they need to (shared libraries) 
+
+- **Enterprise app management:** A management system that allows an organization to distribute custom mobile apps
+
+- **Executable file:** A file containing instructions for a computer to execute when they’re run
+
+- **Hardware ID:** A special string of characters assigned to hardware
+
+- **Having dependencies:** A process of counting on other pieces of software to make an application work since one bit of code depends on another in order to work
+
+- **Installing from source:** A process of installing from a source
+
+- **Kernel module:** It extends the kernel's functionality so developers don't have to actually touch the Linux kernel
+
+- **Library:** A way to package a bunch of useful code that someone else wrote
+
+- **Manifest:** A library used if an application needs to use a shared library
+
+- **Microsoft Install Package(.msi) and MSI files:** Microsoft Install Package is a file extension used to guide a program called Windows Installer in the installation, maintenance, and removal of programs of the windows operating systems. MSI files are a combination of of databases that contain installation instructions in different tables along with all the files
+
+- **Mobile applications:** Software that is distributed on mobile OS devices 
+
+- **Packaged archives:** The core or source software files that are compressed into one file
+
+- **Packaged managers:** An application that makes package installation and removal easier
+
+- **Personal package archives:** A software repository for uploading source packages to be built and published 
+
+- **Portable Executable (PE) format:** Windows unique version of .exe
+
+- **Process monitoring:** A way of monitoring what processes are happening during installation
+
+- **Repository:** A server that acts like a central storage location for packages
+
+- **SD devices:** Mass storage devices like hard drives
+
+- **Security patch:** A piece of software that is meant to fix up a security hole
+
+- **Side-by-side assemblies:** A system that manages most shared libraries and resources on Windows and supports access to multiple versions of the same shared library automatically
+
+- **Side-loading:** A process of installing mobile apps directly without using an app store
+
+- **Sysinternals package:** A set of tools released by Microsoft that can help you troubleshoot
+
+- **Windows store:** A Windows store is an application repository or warehouse where you can download and install universal Windows platform apps
+
+- **Windows update client service:** System that runs in the background on your computer to download and install updates and patches for your operating system
+
