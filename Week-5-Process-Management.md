@@ -222,3 +222,34 @@ Command:
       - EX: Let's say you have a USB drive connected to your machine. You're working with some of the files on the machine. Then when you go to eject the USB drive, you get an error saying device or resource busy. You've already checked that none of the files on the USB drive are in use or opened anywhere. This is where LSOF would come in handy. 
 
 In Linux, a load is the set of processes that a central processing unit (CPU) is currently running or waiting to run. A load for a system that is idle with no processes running or waiting to run is classified as a 0. Every process running or waiting to run adds a value of 1 to the load. This means if you have 3 applications running and 2 on the waitlist, the load is 5. The higher the load, the more resources are being used, and the more the load should be monitored to keep the system running smoothly.
+
+# Module 5 Glossary  
+
+-**Background processes/Daemon processes:** Processes that run or take place in the background
+
+-**Client/Server runtime subsystem:** System that handles running Windows GUI and Command line
+
+-**Environment:** Whatever settings or variables a child process inherits from the parent’s process
+
+-**Multilingual user interface:** Interface that offers and support different languages
+
+-**Processes:** Help the computer run programs 
+
+-**Process Explorer:** A utility Microsoft created to let IT support specialists and system administrators look at running processes
+
+-**Process ID:** Unique identifier for processes on your computer
+
+-**Programs:** The applications that we can run
+
+-**Resource monitoring:** The most common way to quickly take a peek at how system resources are doing
+
+-**Session manager subsystem:** Process that is in charge of setting some stuff up to work for the OS
+
+-**Signal:** A way to tell a process that something has just happened
+
+-**Suspended apps:** A command that will tell the OS to suspend background mobile apps
+
+-**Task Manager:** A Windows utility that allows you to gain information about what tasks you have running in the background 
+
+-**Termination signal:** A kill command that will stop whatever process you tell it to
+
