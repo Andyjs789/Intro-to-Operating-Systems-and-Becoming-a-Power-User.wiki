@@ -91,6 +91,71 @@ You can launch the Event Viewer either from the Start menu or by typing in **eve
      - Custom View 
        - With a custom view, you can create a filter that will look across all the event logs the event viewer knows about, and tease out just the information you're interested in. 
           - To create click on the 'Create custom view' on the right pane. 
+          - Choose the options that you want to show, in this case we'll use error and critical to show errors. 
+          - Change the Logged to the time you want to show the data across. 
+          - Then choose which logs you want to view.
+          - Choose a name for the Custom View. 
      - Windows Logs
+        - Contain event logs that are generally applied to the whole operating system.
+          - Depending on what you are looking for, you can select between the logs:
+            - Application, Security, Setup, System, Forwarded Events
+              - EX: If you want to look for who accessed the computer; security log. 
      - Applications and Services Logs
+       - This category contains logs that track events from a single application or operating system component instead of the system-wide events of the Windows logs category. 
+         - EX:  If you are having trouble with PowerShell and wanted to get more information about it, checking out the PowerShell log under applications and services log would be a great first step.
      - Subscriptions 
+  - Each event is important regardless of level and each tell their own log
+    - Information
+      - lowest
+    - Critical 
+      - highest 
+
+## Linux Logs    
+
+Logs are located in the /var/log 
+![image](https://github.com/Andyjs789/Intro-to-Operating-Systems-and-Becoming-a-Power-User/assets/123623728/d1b8e08c-d7b7-414c-b487-a251ee5ec20d)
+
+  - Common File names:
+    - /var/log/auth.log
+      - Authorization and security-related events are logged here.
+    - /var/log/kern.log 
+      - Kernel messages are logged here 
+    -  /var/log/dmesg
+      - System startup messages are logged here. 
+ 
+- /var/log/syslog 
+    - Shows almost everything on your system except off events. 
+    - When troubleshooting issues with user machines /var/log/syslog will usually contain the most comprehensive information about your system. That should be your first stop. 
+![image](https://github.com/Andyjs789/Intro-to-Operating-Systems-and-Becoming-a-Power-User/assets/123623728/ca642e08-2150-40e0-869e-7b7dbc8bc27b)
+
+  - The first column is the time
+    - But depending on the log, you might see a time format you aren't familiar with. Like a long string of numbers such as 150-153-8594.
+      - Timestamps found in a format like this are referred to as *Unix* or *Epoch time.* 
+        - **Unix Epoch** 
+          - It's the number of seconds since midnight on January 1, 1970. A zero hour for Unix-based computers to anchor their concept of time.
+
+**Log Rotation** 
+  - System makes sure there is room for more logs by cleaning out old log files. 
+    - You might want to investigate an event that happened a month ago. You can change your log rotation settings to make sure not to delete events that are that old. 
+
+**Centralized Logging** 
+  - Analyzing multiple systems at once to a central location. 
+
+## Working with Logs    
+
+Linux: less /var/log/syslog |grep error 
+![image](https://github.com/Andyjs789/Intro-to-Operating-Systems-and-Becoming-a-Power-User/assets/123623728/fa1207bd-7951-46b4-b6de-04dcc91a8e6b)
+
+  - This will grab all the logs that have error within the name. 
+
+Make sure to see if the errors are all coming from a root error. 
+
+Looking at the logs in Real time
+  - Command
+    - tail 
+  - tail -f /var/log/syslog
+![image](https://github.com/Andyjs789/Intro-to-Operating-Systems-and-Becoming-a-Power-User/assets/123623728/78e3dd70-50d0-464f-bc3e-11a141a55d79)
+
+  - Turn off Bluetooth in the top right corner and all the information logging data will be in real time. 
+
+##
