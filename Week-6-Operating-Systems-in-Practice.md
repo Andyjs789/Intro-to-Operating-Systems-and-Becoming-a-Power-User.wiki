@@ -157,5 +157,3 @@ Looking at the logs in Real time
 ![image](https://github.com/Andyjs789/Intro-to-Operating-Systems-and-Becoming-a-Power-User/assets/123623728/78e3dd70-50d0-464f-bc3e-11a141a55d79)
 
   - Turn off Bluetooth in the top right corner and all the information logging data will be in real time. 
-
-##
