@@ -157,3 +157,53 @@ Looking at the logs in Real time
 ![image](https://github.com/Andyjs789/Intro-to-Operating-Systems-and-Becoming-a-Power-User/assets/123623728/78e3dd70-50d0-464f-bc3e-11a141a55d79)
 
   - Turn off Bluetooth in the top right corner and all the information logging data will be in real time. 
+
+# Operating System Deployment  
+## Imaging Software    
+
+Imaging A Machine 
+  - The imaging of machine means to format a machine with an image of another machine. This includes everything from the operating system to the settings. 
+
+## Operating Systems Deployment Methods    
+
+One way to Image Computer is a Disk Cloning Tool. 
+  - **Disk Cloning Tool** 
+    - It makes a copy of an entire disk and allows you to backup a current machine or set up a new one.
+    - The benefit of this cloning over standalone installation media is that you can also install settings and folders that you might need. 
+      - Software: Clone Zillow 
+        - It can be used to backup and restore a single machine or many machines simultaneously. 
+
+One option is disk-to-disk cloning, where you connect an external hard drive to the machine you want to clone. 
+You can use an external hard drive dock to connect your hard drives too and from there you can use any disk cloning tool of your choice. 
+
+Linux: dd 
+  - Copies drives  
+
+Another method you can use to image a machine is to request the images directly from the network. Lots of operating system manufacturers today offer network-initiated deployments.
+    - This means no more smithy stand-alone installation media. Instead, you can just download and install an operating system through the network.
+
+## Mobile Device Resetting and Imaging  
+
+**Factory Resets** 
+
+Just as bad the factory reset for lots of devices may leave the content of expansion storage intact and you don't want to repurpose or decommission a device with personal or proprietary data still attached. 
+
+Maybe the mobile device won't boot or doesn't have a good enough data connection to download the update itself. In these cases, you can re flash or overwrite the OS of the device from a computer. But be careful pay close attention to the devices instructions for re flashing for some devices, re flashing will preserve the end user data on the device, but for others, the end result will be like a factory reset. 
+
+Basic steps:
+1. Download the update to a computer
+2. Attach the mobile device to a computer using a USB cable
+3. Run some software on the computer that will re flash the mobile device 
+
+## Windows Troubleshooting (Reading)  
+
+When you begin to troubleshoot an IT issue, you should begin by researching the root of the problem. You might ask yourself these questions:
+
+- Is the problem unique to one computer or all computers on the network? 
+
+- Does the problem affect a single user or all users? 
+
+- Is the problem related to a particular application? Is that application up-to-date?
+
+Information in your system and application logs can help you answer these questions.
+
