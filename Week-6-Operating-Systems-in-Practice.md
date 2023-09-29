@@ -116,11 +116,11 @@ Logs are located in the /var/log
 ![image](https://github.com/Andyjs789/Intro-to-Operating-Systems-and-Becoming-a-Power-User/assets/123623728/d1b8e08c-d7b7-414c-b487-a251ee5ec20d)
 
   - Common File names:
-    - /var/log/auth.log
+    - /var/log/auth.log 
       - Authorization and security-related events are logged here.
     - /var/log/kern.log 
       - Kernel messages are logged here 
-    -  /var/log/dmesg
+    -  /var/log/dmesg 
       - System startup messages are logged here. 
  
 - /var/log/syslog 
